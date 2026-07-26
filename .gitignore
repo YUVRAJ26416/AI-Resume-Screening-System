@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+
+.env
+
+reports/*.pdf
+
+model/__pycache__/
+
+.vscode/
+
+.DS_Store
