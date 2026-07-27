@@ -25,5 +25,7 @@ def upload_resume(file):
         BUCKET_NAME,
         file_name
     )
+    
+    file.seek(0)  
 
     return file_name
