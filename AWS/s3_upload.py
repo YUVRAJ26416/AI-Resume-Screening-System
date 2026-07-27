@@ -1,17 +1,25 @@
-import boto3
 import io
-from AWS.config import BUCKET_NAME
+import boto3
 
-s3 = boto3.client("s3")
+from AWS.config import (
+    BUCKET_NAME,
+    AWS_ACCESS_KEY,
+    AWS_SECRET_KEY,
+    REGION
+)
+
+s3 = boto3.client(
+    "s3",
+    aws_access_key_id=AWS_ACCESS_KEY,
+    aws_secret_access_key=AWS_SECRET_KEY,
+    region_name=REGION
+)
 
 def upload_resume(file):
-
     file_name = file.name
 
-    # Read file bytes
-    file_bytes = file.getvalue()
+    file_bytes = file.read()
 
-    # Upload bytes to S3
     s3.upload_fileobj(
         io.BytesIO(file_bytes),
         BUCKET_NAME,
