@@ -1,3 +1,4 @@
+import os
 from reportlab.platypus import SimpleDocTemplate, Paragraph
 from reportlab.lib.styles import getSampleStyleSheet
 
@@ -11,7 +12,8 @@ def generate_pdf(
     feedback,
     suggestions
 ):
-
+    
+    os.makedirs("reports", exist_ok=True)
     styles = getSampleStyleSheet()
 
     doc = SimpleDocTemplate(filename)
